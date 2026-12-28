@@ -44,6 +44,7 @@ KILL_EQUITY = 98500.0       # -1.5% hard drawdown kill-switch
 LOCK_PEAK = 101500.0        # profit lock arms above +$1,500
 LOCK_GIVEBACK = 0.35
 CYCLE_S = 900
+ORDER_CAP_USD = 1800.0      # per-order notional cap; larger deltas are chunked
 
 def api_key() -> str:
     k = os.environ.get("CT_API_KEY", "").strip()
@@ -169,11 +170,24 @@ def place(st: dict, side: str, qty: float, why: str) -> bool:
         filled_qty=order.get("filled_qty"))
     return str(order.get("status", "")).lower() in ("filled", "partially_filled")
 
+def place_chunked(st: dict, side: str, qty: float, price: float, why: str) -> bool:
+    """Split a delta into <=ORDER_CAP_USD orders; stop on first refusal."""
+    remaining = qty
+    ok_any = False
+    while remaining * price > 50.0:
+        chunk = min(remaining, ORDER_CAP_USD / price)
+        if not place(st, side, chunk, why):
+            return ok_any
+        ok_any = True
+        remaining -= chunk
+        time.sleep(2)
+    return ok_any
+
 def flatten(st: dict, why: str, price: float) -> None:
     pos = positions().get(SYMBOL)
     if pos:
         side = "sell" if pos["qty"] > 0 else "buy"
-        place(st, side, abs(pos["qty"]), why)
+        place_chunked(st, side, abs(pos["qty"]), price, why)
     st["direction"] = 0
     log("flattened", why=why, equity=equity(), positions={k: v["qty"] for k, v in positions().items()})
 
@@ -210,7 +224,7 @@ def cycle(st: dict) -> None:
     delta = target - cur_notional
     if abs(delta) >= REBALANCE_BAND_USD:
         side = "buy" if delta > 0 else "sell"
-        ok = place(st, side, abs(delta) / price, f"trend_target_{direction}")
+        ok = place_chunked(st, side, abs(delta) / price, price, f"trend_target_{direction}")
         log("rebalance", ok=ok, target=round(target, 2), delta=round(delta, 2),
             equity_after=round(equity(), 2),
             positions={k: v["qty"] for k, v in positions().items()})
