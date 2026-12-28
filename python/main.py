@@ -44,7 +44,7 @@ KILL_EQUITY = 98500.0       # -1.5% hard drawdown kill-switch
 LOCK_PEAK = 101500.0        # profit lock arms above +$1,500
 LOCK_GIVEBACK = 0.35
 CYCLE_S = 900
-ORDER_CAP_USD = 1800.0      # per-order notional cap; larger deltas are chunked
+ORDER_CAP_USD = 900.0      # per-order notional cap; larger deltas are chunked
 
 def api_key() -> str:
     k = os.environ.get("CT_API_KEY", "").strip()
