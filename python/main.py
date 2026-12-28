@@ -142,7 +142,8 @@ def equity() -> float:
     return float(d.get("equity") or 0)
 
 def place(st: dict, side: str, qty: float, why: str) -> bool:
-    qty_s = f"{qty:.6f}".rstrip("0").rstrip(".")
+    qty = int(qty * 1000) / 1000.0  # perp qty step is 0.001 (probed live)
+    qty_s = f"{qty:.3f}".rstrip("0").rstrip(".")
     if float(qty_s) <= 0:
         return False
     st["n"] += 1
