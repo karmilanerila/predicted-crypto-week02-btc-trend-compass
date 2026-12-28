@@ -51,3 +51,9 @@ the order record and reconciled against positions each cycle
 ## License
 
 MIT, see `LICENSE`.
+
+[![make.fun · predicted-crypto-week-02](https://make.fun/badge/predicted-crypto-week-02.svg)](https://make.fun/bounty/predicted-crypto-week-02?utm_source=github&utm_medium=readme&utm_campaign=predicted-crypto-week-02)
+[![rank](https://make.fun/badge/predicted-crypto-week-02/karmilanerila/predicted-crypto-week02-btc-trend-compass/rank.svg)](https://make.fun/bounty/predicted-crypto-week-02/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=predicted-crypto-week-02)
+[![reward](https://make.fun/badge/predicted-crypto-week-02/karmilanerila/predicted-crypto-week02-btc-trend-compass/reward.svg)](https://make.fun/bounty/predicted-crypto-week-02?utm_source=github&utm_medium=readme&utm_campaign=predicted-crypto-week-02)
+
+Live entry for the [predicted-crypto-week-02 bounty on make.fun](https://make.fun/bounty/predicted-crypto-week-02): BTC Trend Compass trades a 14-day momentum signal on BTC-PERP with hard equity guards and a scheduled flatten before the deadline.

@@ -21,3 +21,14 @@ def main() -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main())
+
+
+# BTC Trend Compass entrypoint note: the live strategy module lives in
+# python/main.py; this root file only delegates to it so the platform
+# runner and the already-running bot share one unchanged code path.
+ENTRYPOINT_DELEGATES_TO = "python/main.py"
+
+
+def entrypoint_banner():
+    """Human-readable label for logs; never used by the trading loop."""
+    return "btc-trend-compass: momentum14 long/short, equity-guarded"
